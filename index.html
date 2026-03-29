@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMWET Madrassah — Weekly Student Progress Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --emerald-deep:   #0d3b2e;
+  --emerald:        #155e44;
+  --emerald-mid:    #1e7a58;
+  --emerald-light:  #2a9b6f;
+  --gold-deep:      #8a6200;
+  --gold:           #c49a1a;
+  --gold-bright:    #e2b832;
+  --gold-pale:      #f5e9b8;
+  --cream:          #fefcf6;
+  --parchment:      #f7f3e8;
+  --parchment-dark: #ede7d3;
+  --ink:            #1a1612;
+  --ink-mid:        #3d3628;
+  --ink-soft:       #6b5f48;
+  --rule:           #d4c9a8;
+  --rule-light:     #e8e0cc;
+  --present-col:    #d4edda;
+  --absent-col:     #fadddd;
+  --shadow-card:    0 8px 48px rgba(13,59,46,0.18), 0 2px 8px rgba(13,59,46,0.08);
+  --shadow-btn:     0 4px 16px rgba(196,154,26,0.35);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--emerald-deep);
+  color: var(--ink);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(196,154,26,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 90%, rgba(42,155,111,0.10) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── INSTRUCTIONS ── */
+.instructions-banner {
+  position: relative;
+  z-index: 10;
+  background: rgba(13,59,46,0.85);
+  border-bottom: 1px solid rgba(196,154,26,0.28);
+  backdrop-filter: blur(10px);
+  padding: 14px 28px;
+}
+.instructions-inner {
+  max-width: 1340px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.inst-heading {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  white-space: nowrap;
+  padding-top: 3px;
+  border-right: 2px solid var(--gold);
+  padding-right: 16px;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+.inst-list { display: flex; gap: 20px; flex-wrap: wrap; flex: 1; }
+.inst-item { display: flex; align-items: flex-start; gap: 9px; flex: 1; min-width: 190px; }
+.inst-num {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--gold); color: var(--emerald-deep);
+  font-size: 0.65rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.inst-text { font-size: 0.73rem; color: rgba(254,252,246,0.78); line-height: 1.55; }
+.inst-text b { color: var(--gold-bright); font-weight: 600; }
+
+/* ── PAGE WRAP ── */
+.page-wrap {
+  position: relative;
+  z-index: 5;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 28px 18px 72px;
+}
+
+/* ── CARD ── */
+.form-card {
+  background: var(--cream);
+  border-radius: 3px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  border: 1px solid rgba(196,154,26,0.18);
+  animation: cardRise 0.55s cubic-bezier(0.22,1,0.36,1) both;
+}
+@keyframes cardRise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── HEADER ── */
+.form-header {
+  background: linear-gradient(155deg, var(--emerald-deep) 0%, var(--emerald) 65%, var(--emerald-mid) 100%);
+  padding: 38px 44px 30px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.form-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(60deg,  rgba(196,154,26,0.045) 0, rgba(196,154,26,0.045) 1px, transparent 0, transparent 50%),
+    repeating-linear-gradient(-60deg, rgba(196,154,26,0.045) 0, rgba(196,154,26,0.045) 1px, transparent 0, transparent 50%);
+  background-size: 26px 26px;
+}
+.form-header::after {
+  content: '';
+  position: absolute;
+  top: 14px; left: 14px; right: 14px; bottom: 14px;
+  border: 1px solid rgba(196,154,26,0.22);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.hdr-ornament {
+  display: flex; align-items: center; justify-content: center;
+  gap: 14px; margin-bottom: 12px; position: relative;
+}
+.hdr-line { flex: 1; max-width: 100px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.hdr-diamond { width: 8px; height: 8px; background: var(--gold); transform: rotate(45deg); flex-shrink: 0; }
+
+.org-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 3.2vw, 2.5rem);
+  font-weight: 900;
+  color: var(--cream);
+  letter-spacing: 0.02em;
+  line-height: 1.18;
+  position: relative;
+  text-shadow: 0 2px 18px rgba(0,0,0,0.28);
+}
+.org-sub {
+  display: block;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.gold-rule {
+  width: 60px; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright), var(--gold));
+  margin: 14px auto;
+  border-radius: 2px;
+  position: relative;
+}
+.gold-rule::before,.gold-rule::after {
+  content: '';
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--gold-bright);
+}
+.gold-rule::before { left: -9px; }
+.gold-rule::after  { right: -9px; }
+.report-title {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(0.9rem, 1.8vw, 1.3rem);
+  font-weight: 500;
+  font-style: italic;
+  color: var(--gold-pale);
+  letter-spacing: 0.04em;
+  position: relative;
+}
+
+/* ── META ── */
+.meta-section {
+  background: var(--parchment);
+  padding: 26px 40px 22px;
+  border-bottom: 2px solid var(--rule-light);
+  position: relative;
+}
+.meta-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 40px; right: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px 40px;
+}
+@media(max-width:780px){ .meta-grid{ grid-template-columns: repeat(2,1fr); } }
+@media(max-width:500px){ .meta-grid{ grid-template-columns: 1fr; } }
+
+.field-group { display: flex; flex-direction: column; gap: 5px; }
+.field-label {
+  font-size: 0.6rem; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--emerald);
+}
+.field-input {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.05rem; color: var(--ink);
+  border: none; border-bottom: 1.5px solid var(--rule);
+  background: transparent; padding: 4px 2px 5px;
+  outline: none; width: 100%;
+  transition: border-color 0.2s;
+}
+.field-input:focus { border-bottom-color: var(--emerald-light); }
+.field-input::placeholder { color: var(--rule); font-style: italic; font-size: 0.95rem; }
+
+/* ── LEGEND ── */
+.legend-bar {
+  background: linear-gradient(90deg, rgba(196,154,26,0.07), rgba(21,94,68,0.05));
+  border-bottom: 1px solid var(--rule-light);
+  padding: 11px 40px;
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+}
+.legend-title {
+  font-size: 0.6rem; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--emerald); white-space: nowrap;
+  border-right: 2px solid var(--gold);
+  padding-right: 14px; margin-right: 2px;
+}
+.legend-items { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.legend-item { display: flex; align-items: center; gap: 7px; font-size: 0.75rem; color: var(--ink-soft); }
+.leg-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 26px; height: 22px; padding: 0 5px;
+  border-radius: 3px; font-weight: 700; font-size: 0.73rem;
+  font-family: 'Outfit', sans-serif; flex-shrink: 0;
+}
+.lb-score { background: var(--emerald-deep); color: var(--gold-bright); }
+.lb-check { background: #1a6635; color: #fff; }
+.lb-dash  { background: #8a8070; color: #fff; }
+.lb-p     { background: var(--present-col); color: #1a5c2a; border: 1px solid #9dd4ac; }
+.lb-a     { background: var(--absent-col);  color: #992222; border: 1px solid #f0a0a0; }
+
+/* ── TABLE ── */
+.table-section {
+  padding: 22px 20px 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.table-section::-webkit-scrollbar { height: 5px; }
+.table-section::-webkit-scrollbar-track { background: var(--parchment-dark); }
+.table-section::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+table { width: 100%; border-collapse: collapse; min-width: 960px; font-size: 0.82rem; }
+
+col.col-no   { width: 38px; }
+col.col-name { width: 160px; }
+col.col-subj { width: 60px; }
+col.col-att  { width: 56px; }
+col.col-rem  { width: 96px; }
+
+thead tr.group-row th {
+  background: var(--emerald-deep);
+  color: var(--gold-bright);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.58rem; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 7px 4px; text-align: center;
+  border: 1px solid rgba(196,154,26,0.14);
+}
+thead tr.group-row th.th-main {
+  font-size: 0.6rem; letter-spacing: 0.06em; color: rgba(250,247,240,0.8);
+}
+thead tr.col-row th {
+  background: var(--emerald);
+  color: var(--cream);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.62rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 8px 4px; text-align: center;
+  border: 1px solid rgba(255,255,255,0.1);
+  white-space: nowrap;
+}
+thead tr.col-row th.th-name { text-align: left; padding-left: 10px; }
+thead tr.col-row th.th-subj { color: var(--gold-pale); }
+thead tr.col-row th.th-att  { color: #a8e0b8; }
+
+tbody tr { transition: background 0.12s; }
+tbody tr:nth-child(even):not(.summary-row) { background: rgba(200,185,154,0.08); }
+tbody tr:hover:not(.summary-row) { background: rgba(196,154,26,0.07); }
+
+tbody td {
+  border: 1px solid var(--rule-light);
+  padding: 0; vertical-align: middle;
+  height: 40px; text-align: center;
+}
+tbody td.td-name { text-align: left; }
+tbody td.td-no {
+  font-size: 0.68rem; font-weight: 700; color: #bbb;
+  background: rgba(200,185,154,0.12);
+  border-right: 2px solid var(--rule-light);
+}
+
+td input[type="text"] {
+  width: 100%; height: 100%;
+  border: none; background: transparent;
+  text-align: center;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.82rem; color: var(--ink);
+  padding: 0 4px; outline: none;
+  transition: background 0.14s;
+}
+td input[type="text"]:focus {
+  background: rgba(196,154,26,0.09);
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+td.td-name input { text-align: left; padding-left: 10px; font-size: 0.85rem; }
+td.td-name input::placeholder { color: #ccc; font-style: italic; font-size: 0.76rem; }
+td.td-rem input { font-size: 0.75rem; }
+
+/* Score colour feedback */
+td input.score-inp[data-v="5"] { color: #1a6635; font-weight: 700; }
+td input.score-inp[data-v="4"] { color: #267a40; font-weight: 700; }
+td input.score-inp[data-v="3"] { color: #7a5a00; font-weight: 600; }
+td input.score-inp[data-v="2"] { color: #b07000; }
+td input.score-inp[data-v="1"] { color: #a03030; }
+td input.score-inp[data-v="0"] { color: #cc2222; font-weight: 700; }
+
+td.td-att-p { background: rgba(212,237,218,0.2); }
+td.td-att-a { background: rgba(250,221,221,0.15); }
+td.att-present input { color: #1a6635 !important; font-weight: 800 !important; }
+td.att-absent  input { color: #992222 !important; font-weight: 800 !important; }
+
+/* Summary row */
+tr.summary-row td {
+  background: var(--emerald-deep);
+  color: var(--cream); font-weight: 700;
+  padding: 8px 4px; height: auto;
+  border-color: rgba(196,154,26,0.28);
+}
+tr.summary-row td.sum-label {
+  text-align: right; padding-right: 12px;
+  font-size: 0.6rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold-bright);
+}
+tr.summary-row td input { color: var(--gold-bright); font-weight: 800; font-size: 0.9rem; background: transparent; }
+tr.summary-row td input::placeholder { color: rgba(196,154,26,0.4); }
+tr.summary-row td input[id="totalP"] { color: #9dd4ac; }
+tr.summary-row td input[id="totalA"] { color: #f0a0a0; }
+
+/* ── ADD ROW ── */
+.add-row-section {
+  padding: 12px 22px;
+  border-top: 1px dashed var(--rule);
+  border-bottom: 1px solid var(--rule-light);
+  background: var(--parchment);
+  display: flex; align-items: center; gap: 14px;
+}
+.btn-add {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 16px;
+  background: transparent;
+  border: 1.5px dashed var(--emerald-light);
+  border-radius: 3px;
+  color: var(--emerald);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em;
+  cursor: pointer; transition: all 0.18s;
+}
+.btn-add:hover {
+  background: rgba(42,155,111,0.08);
+  border-color: var(--emerald); color: var(--emerald-mid);
+}
+.btn-add svg { width: 13px; height: 13px; }
+.row-counter { font-size: 0.7rem; color: #aaa; font-style: italic; }
+
+/* ── CONFIRMATION ── */
+.confirmation {
+  display: none;
+  margin: 0 40px;
+  padding: 18px 22px;
+  background: linear-gradient(90deg, rgba(26,102,53,0.1), rgba(26,102,53,0.05));
+  border: 1.5px solid #9dd4ac;
+  border-radius: 3px;
+  align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.confirmation.show { display: flex; }
+.conf-icon { font-size: 2rem; line-height: 1; flex-shrink: 0; }
+.conf-body { flex: 1; }
+.conf-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; color: #1a6635;
+  font-weight: 700; margin-bottom: 3px;
+}
+.conf-sub { font-size: 0.76rem; color: #555; }
+.btn-print {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px;
+  background: var(--gold); color: var(--emerald-deep);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  border: none; border-radius: 3px; cursor: pointer;
+  box-shadow: var(--shadow-btn); transition: all 0.18s; flex-shrink: 0;
+}
+.btn-print:hover { background: var(--gold-bright); transform: translateY(-1px); }
+.btn-print svg { width: 14px; height: 14px; }
+
+/* ── SIGNATURES ── */
+.sig-section {
+  padding: 30px 40px 26px;
+  border-top: 2px solid var(--rule-light);
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 44px; background: var(--parchment);
+}
+@media(max-width:680px){
+  .sig-section { grid-template-columns: 1fr; gap: 22px; padding: 22px; }
+}
+.sig-block { display: flex; flex-direction: column; gap: 6px; }
+.sig-label { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--emerald); }
+.sig-input {
+  font-family: 'EB Garamond', serif; font-size: 1.05rem; color: var(--ink);
+  border: none; border-bottom: 1.5px solid var(--rule);
+  background: transparent; padding: 4px 2px 5px;
+  outline: none; width: 100%; transition: border-color 0.2s;
+}
+.sig-input:focus { border-bottom-color: var(--emerald-light); }
+.sig-hint { font-size: 0.63rem; color: #bbb; font-style: italic; }
+
+/* ── SUBMIT ── */
+.submit-section {
+  padding: 22px 40px 34px;
+  background: var(--cream);
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  border-top: 1px solid var(--rule-light);
+}
+.btn-submit {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 30px;
+  background: linear-gradient(140deg, var(--emerald-deep), var(--emerald));
+  color: var(--gold-bright);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.84rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  border: none; border-radius: 3px; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(13,59,46,0.3);
+  transition: all 0.2s; position: relative; overflow: hidden;
+}
+.btn-submit::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(140deg, var(--emerald), var(--emerald-mid));
+  opacity: 0; transition: opacity 0.2s;
+}
+.btn-submit:hover::after { opacity: 1; }
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(13,59,46,0.38); }
+.btn-submit span,.btn-submit svg { position: relative; z-index: 1; }
+.btn-submit svg { width: 16px; height: 16px; }
+.submit-note { font-size: 0.72rem; color: #aaa; font-style: italic; flex: 1; }
+
+/* ── FOOTER ── */
+.form-footer {
+  background: var(--emerald-deep);
+  color: rgba(250,252,246,0.32);
+  text-align: center; font-size: 0.62rem;
+  letter-spacing: 0.14em; padding: 12px;
+}
+
+/* ── PRINT ── */
+.print-header-bar { display: none; }
+
+@media print {
+  body { background: #fff !important; }
+  body::before { display: none; }
+  .instructions-banner,
+  .btn-add, .add-row-section,
+  .btn-submit, .submit-section,
+  .btn-print, .confirmation,
+  .form-footer { display: none !important; }
+
+  .print-header-bar {
+    display: block !important;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 14pt; font-weight: 700;
+    color: #0d3b2e;
+    padding: 10px 20px 8px;
+    border-bottom: 2.5px solid #c49a1a;
+    margin-bottom: 4px;
+    letter-spacing: 0.04em;
+  }
+  .page-wrap { padding: 0; }
+  .form-card { box-shadow: none; border: 1px solid #ccc; }
+  .form-header { padding: 18px 24px; }
+  .org-name  { font-size: 18pt !important; }
+  .report-title { font-size: 11pt !important; }
+  .meta-section, .meta-section::before { padding: 12px 20px; }
+  .legend-bar { padding: 8px 20px; }
+  .table-section { padding: 8px 10px 0; overflow: visible; }
+  table { font-size: 7.5pt; min-width: unset; }
+  thead tr.group-row th { font-size: 6pt; padding: 5px 2px; }
+  thead tr.col-row  th { font-size: 6pt; padding: 6px 2px; }
+  tbody td { height: 26px; border-color: #ccc; }
+  td input { font-size: 7.5pt !important; }
+  tr.summary-row td { height: auto; padding: 5px 3px; }
+  .sig-section { padding: 14px 20px; gap: 22px; }
+}
+</style>
+</head>
+<body>
+
+<!-- INSTRUCTIONS -->
+<div class="instructions-banner">
+  <div class="instructions-inner">
+    <span class="inst-heading">Filling Guide</span>
+    <div class="inst-list">
+      <div class="inst-item">
+        <span class="inst-num">1</span>
+        <span class="inst-text">
+          <b>Score each subject:</b> Enter a number <b>0–5</b> per cell, or type <b>✓</b> for progress and <b>—</b> for no progress. Colours update automatically to reflect performance.
+        </span>
+      </div>
+      <div class="inst-item">
+        <span class="inst-num">2</span>
+        <span class="inst-text">
+          <b>Attendance:</b> Type <b>P</b> for Present or <b>A</b> for Absent. Class totals auto-calculate at the bottom. Add 1–2 word remarks for any pupil requiring attention.
+        </span>
+      </div>
+      <div class="inst-item">
+        <span class="inst-num">3</span>
+        <span class="inst-text">
+          <b>Sign and submit:</b> Complete all three signature fields, then click <b>Submit Report</b>. Your email client will open with everything pre-filled — simply press Send.
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE -->
+<div class="page-wrap">
+  <div class="print-header-bar">Welcome to AMWET Madrassah Progress Report</div>
+
+  <div class="form-card">
+
+    <!-- HEADER -->
+    <div class="form-header">
+      <div class="hdr-ornament">
+        <div class="hdr-line"></div>
+        <div class="hdr-diamond"></div>
+        <div class="hdr-diamond" style="width:5px;height:5px;opacity:.5"></div>
+        <div class="hdr-diamond"></div>
+        <div class="hdr-line"></div>
+      </div>
+      <div class="org-name">
+        <span class="org-sub">African Muslim Welfare and Education Trust</span>
+        AMWET Madrassah
+      </div>
+      <div class="gold-rule"></div>
+      <div class="report-title">Weekly Student Progress Report</div>
+    </div>
+
+    <!-- META -->
+    <div class="meta-section">
+      <div class="meta-grid">
+        <div class="field-group">
+          <label class="field-label" for="f-week">Week Ending</label>
+          <input class="field-input" type="date" id="f-week" name="weekEnding">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="f-range">Date Range</label>
+          <input class="field-input" type="text" id="f-range" placeholder="e.g. 23 Jun – 27 Jun 2025">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="f-class">Class / Grade</label>
+          <input class="field-input" type="text" id="f-class" placeholder="e.g. Grade 3 / Juz Amma">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="f-teacher">Teacher / Shaikh</label>
+          <input class="field-input" type="text" id="f-teacher" placeholder="Full name">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="f-location">Location</label>
+          <input class="field-input" type="text" id="f-location" placeholder="Madrassah location">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="f-pupils">No. of Pupils on List</label>
+          <input class="field-input" type="number" id="f-pupils" min="1" placeholder="e.g. 15">
+        </div>
+      </div>
+    </div>
+
+    <!-- LEGEND -->
+    <div class="legend-bar">
+      <span class="legend-title">Legend</span>
+      <div class="legend-items">
+        <div class="legend-item"><span class="leg-badge lb-score">0–5</span> Subject score (0=none · 5=excellent)</div>
+        <div class="legend-item"><span class="leg-badge lb-check">✓</span> Progress made</div>
+        <div class="legend-item"><span class="leg-badge lb-dash">—</span> No progress</div>
+        <div class="legend-item"><span class="leg-badge lb-p">P</span> Present</div>
+        <div class="legend-item"><span class="leg-badge lb-a">A</span> Absent</div>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-section">
+      <table id="progressTable">
+        <colgroup>
+          <col class="col-no">
+          <col class="col-name">
+          <col class="col-subj"><col class="col-subj"><col class="col-subj">
+          <col class="col-subj"><col class="col-subj"><col class="col-subj"><col class="col-subj">
+          <col class="col-att"><col class="col-att">
+          <col class="col-rem">
+        </colgroup>
+        <thead>
+          <tr class="group-row">
+            <th rowspan="2" class="th-main">No.</th>
+            <th rowspan="2" class="th-main" style="text-align:left;padding-left:10px;">Name of Pupil</th>
+            <th colspan="7">Subjects</th>
+            <th colspan="2">Attendance</th>
+            <th rowspan="2" class="th-main">Remarks</th>
+          </tr>
+          <tr class="col-row">
+            <th class="th-subj">Juz 30</th>
+            <th class="th-subj">Quraan</th>
+            <th class="th-subj">Hifz</th>
+            <th class="th-subj">Fiqhi</th>
+            <th class="th-subj">Seerah</th>
+            <th class="th-subj">Kalimahs</th>
+            <th class="th-subj">Aqeedah</th>
+            <th class="th-att">Present</th>
+            <th class="th-att">Absent</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- ADD ROW -->
+    <div class="add-row-section">
+      <button class="btn-add" type="button" onclick="addRow()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Add Pupil Row
+      </button>
+      <span class="row-counter" id="rowCounter">15 rows</span>
+    </div>
+
+    <!-- CONFIRMATION -->
+    <div class="confirmation" id="confirmation">
+      <div class="conf-icon">✅</div>
+      <div class="conf-body">
+        <div class="conf-title">Submitted — JazākAllāhu Khayran!</div>
+        <div class="conf-sub">Your email client has opened with the report pre-filled. Click <em>Send</em> to deliver it to amwetbilal@gmail.com.</div>
+      </div>
+      <button class="btn-print" onclick="printReport()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 6 2 18 2 18 9"/>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <rect x="6" y="14" width="12" height="8"/>
+        </svg>
+        Print Report
+      </button>
+    </div>
+
+    <!-- SIGNATURES -->
+    <div class="sig-section">
+      <div class="sig-block">
+        <label class="sig-label" for="sig-teacher">Teacher / Shaikh</label>
+        <input class="sig-input" type="text" id="sig-teacher" placeholder="Signed:">
+        <span class="sig-hint">Name and signature of class teacher</span>
+      </div>
+      <div class="sig-block">
+        <label class="sig-label" for="sig-date">Date</label>
+        <input class="sig-input" type="date" id="sig-date">
+        <span class="sig-hint">Date of submission</span>
+      </div>
+      <div class="sig-block">
+        <label class="sig-label" for="sig-head">Head of Madrasah</label>
+        <input class="sig-input" type="text" id="sig-head" placeholder="Signed:">
+        <span class="sig-hint">Authorised by Head of Madrasah</span>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-section">
+      <button class="btn-submit" type="button" onclick="submitReport()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+        <span>Submit Report</span>
+      </button>
+      <span class="submit-note">Will be emailed to amwetbilal@gmail.com via your mail client.</span>
+    </div>
+
+    <div class="form-footer">AMWET Madrassah &nbsp;·&nbsp; Weekly Student Progress Report &nbsp;·&nbsp; Confidential</div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════
+   CONFIG
+═══════════════════════════════════════ */
+const SUBJECTS  = ['Juz 30','Quraan','Hifz','Fiqhi','Seerah','Kalimahs','Aqeedah'];
+const INIT_ROWS = 15;
+const RECIPIENT = 'amwetbilal@gmail.com';
+
+let rowCount = 0;
+
+/* ═══════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════ */
+function mkInput({ placeholder='', maxLength=40, ariaLabel='', cls='' } = {}) {
+  const inp = document.createElement('input');
+  inp.type = 'text';
+  if (placeholder) inp.placeholder = placeholder;
+  inp.maxLength = maxLength;
+  if (ariaLabel)  inp.setAttribute('aria-label', ariaLabel);
+  if (cls)        inp.className = cls;
+  return inp;
+}
+
+function mkTd(cls) {
+  const td = document.createElement('td');
+  if (cls) td.className = cls;
+  return td;
+}
+
+/* ═══════════════════════════════════════
+   BUILD ROW
+═══════════════════════════════════════ */
+function makeRow(n) {
+  const tr = document.createElement('tr');
+
+  // No.
+  const tdNo = mkTd('td-no');
+  tdNo.textContent = n;
+  tr.appendChild(tdNo);
+
+  // Name
+  const tdName = mkTd('td-name');
+  tdName.appendChild(mkInput({ placeholder: 'Pupil name…', ariaLabel: `Pupil ${n} name` }));
+  tr.appendChild(tdName);
+
+  // Subjects
+  SUBJECTS.forEach(s => {
+    const td = mkTd();
+    const inp = mkInput({ maxLength: 3, ariaLabel: `${s} pupil ${n}`, cls: 'score-inp' });
+    inp.addEventListener('input', function() {
+      const v = this.value.trim();
+      this.dataset.v = /^\d$/.test(v) ? v : 'x';
+    });
+    td.appendChild(inp);
+    tr.appendChild(td);
+  });
+
+  // Present
+  const tdP = mkTd('td-att-p');
+  const pInp = mkInput({ maxLength: 1, ariaLabel: `Present pupil ${n}` });
+  pInp.addEventListener('input', function() {
+    const v = this.value.toUpperCase().slice(0,1);
+    this.value = v;
+    if      (v === 'P') { tdP.className = 'td-att-p att-present'; }
+    else if (v === 'A') { tdP.className = 'td-att-p att-absent'; }
+    else                { tdP.className = 'td-att-p'; }
+    autoTally();
+  });
+  tdP.appendChild(pInp);
+  tr.appendChild(tdP);
+
+  // Absent
+  const tdA = mkTd('td-att-a');
+  const aInp = mkInput({ maxLength: 1, ariaLabel: `Absent pupil ${n}` });
+  aInp.addEventListener('input', function() {
+    const v = this.value.toUpperCase().slice(0,1);
+    this.value = v;
+    if      (v === 'A') { tdA.className = 'td-att-a att-absent'; }
+    else if (v === 'P') { tdA.className = 'td-att-a att-present'; }
+    else                { tdA.className = 'td-att-a'; }
+    autoTally();
+  });
+  tdA.appendChild(aInp);
+  tr.appendChild(tdA);
+
+  // Remarks
+  const tdR = mkTd('td-rem');
+  tdR.appendChild(mkInput({ maxLength: 30, placeholder: '…', ariaLabel: `Remarks pupil ${n}` }));
+  tr.appendChild(tdR);
+
+  return tr;
+}
+
+/* ═══════════════════════════════════════
+   SUMMARY ROW
+═══════════════════════════════════════ */
+function makeSummaryRow() {
+  const tr = document.createElement('tr');
+  tr.className = 'summary-row';
+  tr.id = 'summaryRow';
+
+  const tdLabel = mkTd('sum-label');
+  tdLabel.colSpan = 9;
+  tdLabel.textContent = 'Class Totals';
+  tr.appendChild(tdLabel);
+
+  const tdTP = mkTd();
+  const tpInp = mkInput({ placeholder: '0', ariaLabel: 'Total present' });
+  tpInp.id = 'totalP';
+  tdTP.appendChild(tpInp);
+  tr.appendChild(tdTP);
+
+  const tdTA = mkTd();
+  const taInp = mkInput({ placeholder: '0', ariaLabel: 'Total absent' });
+  taInp.id = 'totalA';
+  tdTA.appendChild(taInp);
+  tr.appendChild(tdTA);
+
+  tr.appendChild(mkTd()); // empty remarks
+  return tr;
+}
+
+/* ═══════════════════════════════════════
+   AUTO-TALLY
+═══════════════════════════════════════ */
+function autoTally() {
+  let p = 0, a = 0;
+  document.querySelectorAll('#tableBody tr:not(.summary-row)').forEach(row => {
+    const cells = row.querySelectorAll('td');
+    const pV = cells[9]?.querySelector('input')?.value?.toUpperCase().trim() || '';
+    const aV = cells[10]?.querySelector('input')?.value?.toUpperCase().trim() || '';
+    if (pV === 'P') p++;
+    if (aV === 'A') a++;
+  });
+  const tpEl = document.getElementById('totalP');
+  const taEl = document.getElementById('totalA');
+  if (tpEl) { tpEl.value = p > 0 ? String(p) : ''; tpEl.placeholder = String(p); }
+  if (taEl) { taEl.value = a > 0 ? String(a) : ''; taEl.placeholder = String(a); }
+}
+
+/* ═══════════════════════════════════════
+   ADD ROW / REFRESH
+═══════════════════════════════════════ */
+function refreshNumbers() {
+  const rows = document.querySelectorAll('#tableBody tr:not(.summary-row)');
+  rows.forEach((r, i) => {
+    const c = r.querySelector('.td-no');
+    if (c) c.textContent = i + 1;
+  });
+  rowCount = rows.length;
+  const el = document.getElementById('rowCounter');
+  if (el) el.textContent = rowCount + (rowCount === 1 ? ' row' : ' rows');
+}
+
+function addRow() {
+  rowCount++;
+  const tbody   = document.getElementById('tableBody');
+  const summary = document.getElementById('summaryRow');
+  tbody.insertBefore(makeRow(rowCount), summary);
+  refreshNumbers();
+}
+
+/* ═══════════════════════════════════════
+   COLLECT FORM DATA
+═══════════════════════════════════════ */
+function val(id) { return (document.getElementById(id)?.value || '').trim(); }
+
+function collectData() {
+  const meta = {
+    weekEnding : val('f-week'),
+    dateRange  : val('f-range'),
+    classGrade : val('f-class'),
+    teacher    : val('f-teacher'),
+    location   : val('f-location'),
+    pupilCount : val('f-pupils'),
+  };
+  const sigs = {
+    teacher : val('sig-teacher'),
+    date    : val('sig-date'),
+    head    : val('sig-head'),
+  };
+
+  const pupils = [];
+  document.querySelectorAll('#tableBody tr:not(.summary-row)').forEach((row, i) => {
+    const inputs = row.querySelectorAll('input');
+    const name   = inputs[0]?.value.trim();
+    if (!name) return;
+    pupils.push({
+      no       : i + 1,
+      name,
+      juz30    : inputs[1]?.value  || '',
+      quran    : inputs[2]?.value  || '',
+      hifz     : inputs[3]?.value  || '',
+      fiqhi    : inputs[4]?.value  || '',
+      seerah   : inputs[5]?.value  || '',
+      kalimahs : inputs[6]?.value  || '',
+      aqeedah  : inputs[7]?.value  || '',
+      present  : inputs[8]?.value  || '',
+      absent   : inputs[9]?.value  || '',
+      remarks  : inputs[10]?.value || '',
+    });
+  });
+
+  return {
+    meta, sigs, pupils,
+    totalP : document.getElementById('totalP')?.value || '0',
+    totalA : document.getElementById('totalA')?.value || '0',
+  };
+}
+
+/* ═══════════════════════════════════════
+   BUILD EMAIL BODY
+═══════════════════════════════════════ */
+function buildEmail({ meta, sigs, pupils, totalP, totalA }) {
+  let b  = `AMWET MADRASSAH — WEEKLY STUDENT PROGRESS REPORT\n`;
+      b += `${'═'.repeat(58)}\n\n`;
+      b += `Week Ending      : ${meta.weekEnding}\n`;
+      b += `Date Range       : ${meta.dateRange}\n`;
+      b += `Class / Grade    : ${meta.classGrade}\n`;
+      b += `Teacher / Shaikh : ${meta.teacher}\n`;
+      b += `Location         : ${meta.location}\n`;
+      b += `Pupils on List   : ${meta.pupilCount}\n\n`;
+      b += `${'─'.repeat(58)}\nPUPIL RECORDS (${pupils.length} entered)\n${'─'.repeat(58)}\n\n`;
+
+  pupils.forEach(p => {
+    b += `${p.no}. ${p.name}\n`;
+    b += `   Juz30:${p.juz30||'-'}  Quran:${p.quran||'-'}  Hifz:${p.hifz||'-'}  Fiqhi:${p.fiqhi||'-'}  Seerah:${p.seerah||'-'}  Kalimahs:${p.kalimahs||'-'}  Aqeedah:${p.aqeedah||'-'}\n`;
+    b += `   Present:${p.present||'-'}  Absent:${p.absent||'-'}  Remarks: ${p.remarks||'None'}\n\n`;
+  });
+
+  b += `${'─'.repeat(58)}\n`;
+  b += `CLASS TOTALS  →  Present: ${totalP}   Absent: ${totalA}\n\n`;
+  b += `${'─'.repeat(58)}\n`;
+  b += `Teacher Signature : ${sigs.teacher}\n`;
+  b += `Date of Submission: ${sigs.date}\n`;
+  b += `Head of Madrasah  : ${sigs.head}\n`;
+  b += `${'─'.repeat(58)}\n`;
+  b += `[Submitted via AMWET Online Progress Report Form]\n`;
+  return b;
+}
+
+/* ═══════════════════════════════════════
+   SUBMIT
+═══════════════════════════════════════ */
+function submitReport() {
+  const week    = val('f-week');
+  const teacher = val('f-teacher');
+
+  if (!week) {
+    alert('Please fill in the Week Ending date before submitting.');
+    document.getElementById('f-week').focus();
+    return;
+  }
+  if (!teacher) {
+    alert('Please enter the Teacher / Shaikh name before submitting.');
+    document.getElementById('f-teacher').focus();
+    return;
+  }
+
+  const data    = collectData();
+  const cls     = data.meta.classGrade ? ` — ${data.meta.classGrade}` : '';
+  const subject = encodeURIComponent(`AMWET Progress Report (Week ending ${week})${cls}`);
+  const body    = encodeURIComponent(buildEmail(data));
+
+  window.location.href = `mailto:${RECIPIENT}?subject=${subject}&body=${body}`;
+
+  setTimeout(() => {
+    const conf = document.getElementById('confirmation');
+    conf.classList.add('show');
+    conf.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 700);
+}
+
+/* ═══════════════════════════════════════
+   PRINT
+═══════════════════════════════════════ */
+function printReport() {
+  const ph = document.querySelector('.print-header-bar');
+  ph.style.display = 'block';
+  window.print();
+  setTimeout(() => { ph.style.display = 'none'; }, 1200);
+}
+
+/* ═══════════════════════════════════════
+   INIT
+═══════════════════════════════════════ */
+(function init() {
+  const tbody = document.getElementById('tableBody');
+  tbody.appendChild(makeSummaryRow());
+  for (let i = 0; i < INIT_ROWS; i++) addRow();
+  document.getElementById('sig-date').value = new Date().toISOString().split('T')[0];
+})();
+</script>
+</body>
+</html>
